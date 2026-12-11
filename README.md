@@ -1,7 +1,7 @@
 # `baton-verkada` [![Go Reference](https://pkg.go.dev/badge/github.com/conductorone/baton-verkada.svg)](https://pkg.go.dev/github.com/conductorone/baton-verkada) ![verify](https://github.com/conductorone/baton-verkada/actions/workflows/verify.yaml/badge.svg)
 
 `baton-verkada` is a connector for Verkada built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Verkada API to sync data about access users and access groups in your Verkada organization.
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Getting Started
 
@@ -24,13 +24,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_API_KEY=verkadaApiKey public.ecr.aws/conductorone/baton-verkada:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-verkada/cmd/baton-verkada@main
 
 BATON_API_KEY=verkadaApiKey baton-verkada
